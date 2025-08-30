@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OncoRehab AI — Prototype</title>
+  <link rel="stylesheet" href="/static/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="/static/main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>OncoRehab AI <span class="badge">Prototype</span></h1>
+    <p class="subtitle">Oral oncology decision support — implant survival prediction (demo)</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Patient & Procedure Inputs</h2>
+      <form id="predict-form">
+        <div class="grid">
+          <label>Age
+            <input type="number" name="age" min="18" max="100" value="55" required>
+          </label>
+          <label>Sex
+            <select name="sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>RT dose (Gy)
+            <input type="number" step="0.1" name="rt_dose_gy" value="66" required>
+          </label>
+          <label>Days since RT
+            <input type="number" name="days_since_rt" value="240" required>
+          </label>
+          <label>Arch
+            <select name="arch">
+              <option value="mandible">Mandible</option>
+              <option value="maxilla">Maxilla</option>
+            </select>
+          </label>
+          <label>Bone type
+            <select name="bone_type">
+              <option value="native">Native</option>
+              <option value="fibula_flap">Fibula Flap</option>
+            </select>
+          </label>
+          <label>Grafting
+            <select name="grafting">
+              <option value="true" selected>Yes</option>
+              <option value="false">No</option>
+            </select>
+          </label>
+          <label>Thread design
+            <select name="thread_design">
+              <option value="active" selected>Active</option>
+              <option value="passive">Passive</option>
+            </select>
+          </label>
+          <label>Primary site
+            <select name="primary_site">
+              <option value="tongue_floor">Tongue / Floor</option>
+              <option value="buccal_mucosa">Buccal mucosa</option>
+              <option value="gingiva">Gingiva</option>
+              <option value="other" selected>Other</option>
+            </select>
+          </label>
+          <label>Diabetes
+            <select name="diabetes">
+              <option value="false" selected>No</option>
+              <option value="true">Yes</option>
+            </select>
+          </label>
+          <label>Smoker
+            <select name="smoker">
+              <option value="false" selected>No</option>
+              <option value="true">Yes</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit">Predict</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Predictions</h2>
+      <div id="metrics" class="metrics">
+        <div class="metric"><div class="label">12-month</div><div class="value" id="m12">–</div></div>
+        <div class="metric"><div class="label">36-month</div><div class="value" id="m36">–</div></div>
+        <div class="metric"><div class="label">60-month</div><div class="value" id="m60">–</div></div>
+      </div>
+      <canvas id="curve" height="120"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Risk Factors (model weights)</h2>
+      <table id="risk-table">
+        <thead><tr><th>Factor</th><th>Contribution</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Recommendations</h2>
+      <ul id="recs"></ul>
+      <p class="disclaimer">This tool is an unvalidated prototype for research/demo only. Not for clinical use.</p>
+    </section>
+
+    <section class="card">
+      <h2>Batch Prediction (CSV Upload)</h2>
+      <form id="csv-form">
+        <input type="file" id="csv-file" accept=".csv"/>
+        <button type="submit">Upload & Predict</button>
+      </form>
+      <div id="csv-results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© OncoRehab AI — Prototype</span>
+  </footer>
+</body>
+</html>
